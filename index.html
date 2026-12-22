@@ -1,282 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Konstantinos Damianos</title>
-  <link rel="stylesheet" href="assets/css/tailwind.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js" integrity="sha512-7x3zila4t2qNycrtZ31HO0NnJr8kg2VI67YLoRSyi9hGhRN66FHYWr7Axa9Y1J9tGYHVBPqIjSE1ogHrJTz51g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kostas Damianos, backend-focused full-stack developer and creator of Viddie, an AI video studio.">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>Kostas Damianos · Full-Stack Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="site.js?v=2" defer></script>
 </head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header frame">
+    <a class="brand" href="#top"><span class="monogram" aria-hidden="true">KD</span><span>Kostas Damianos</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#viddie">Viddie</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-github" href="https://github.com/kostas2370">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
 
-<body class="bg-gray-100">
-  <!-- HERO -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <nav class="flex items-center justify-between mb-40">
-        <img src="assets/image/navbar-logo.png" alt="KD Logo" />
-
-        <a href="assets/image/Untitled-resume (4).pdf" download target="_blank" rel="noopener noreferrer">
-          <button class="px-7 py-3 md:px-9 md:py-4 bg-white font-medium md:font-semibold text-gray-700 text-md rounded-md hover:bg-gray-700 hover:text-white transition ease-linear duration-500">
-            Get my CV
-          </button>
-        </a>
-      </nav>
-
-      <div class="text-center">
-        <div class="flex justify-center mb-16">
-          <img src="assets/image/home-img.png" alt="Konstantinos portrait" />
-        </div>
-
-        <h6 class="font-medium text-gray-600 text-lg md:text-2xl uppercase mb-8">Konstantinos Damianos</h6>
-
-        <h1 class="font-normal text-gray-900 text-4xl md:text-7xl leading-none mb-8">Full‑Stack Developer</h1>
-
-        <p class="font-normal text-gray-600 text-md md:text-xl mb-16">
-          I have a passion for software. I enjoy creating tools that make life easier for people.
-        </p>
-
-        <a href="mailto:kostas2372@gmail.com" class="px-7 py-3 md:px-9 md:py-4 font-medium md:font-semibold bg-gray-700 text-gray-50 text-sm rounded-md hover:bg-gray-50 hover:text-gray-700 transition ease-linear duration-500">Hire me</a>
+  <main class="frame" id="main">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <p class="eyebrow location">Thessaloniki, Greece</p>
+        <h1 id="name">Kostas Damianos<span class="period">.</span></h1>
+        <p class="role">Backend / Full-Stack Developer</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT / SKILLS -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-gray-50 px-8 py-10 rounded-md">
-          <div class="w-20 py-6 flex justify-center bg-gray-100 rounded-md mb-4">
-            <i data-feather="code"></i>
-          </div>
-
-          <h4 class="font-medium text-gray-700 text-lg mb-4">Engineering Experience</h4>
-
-          <p class="font-normal text-gray-500 text-md">
-            – Full‑Stack Developer at GuestReady (since Sep 2025).<br />
-            – Backend Developer at Deloitte (Sep 2023 – Sep 2025), building scalable applications.<br />
-            – Former tech support at CQS, resolving software and hardware issues.<br />
-            – Strong skills in databases, APIs, and performance optimization.<br />
-            – B.Sc. in Computer Science (DUTH), focused on clean code, security, and system efficiency.
-          </p>
+      <div class="intro-aside">
+        <p>I have 3+ years of experience building Django and React applications for payments, finance, and AI-powered media.</p>
+        <div class="actions">
+          <a class="button button-dark" href="#viddie">Explore Viddie <span aria-hidden="true">↓</span></a>
+          <button class="button button-outline" id="print" type="button" hidden>Print résumé</button>
         </div>
+      </div>
+    </section>
 
-        <div class="bg-gray-50 px-8 py-10 rounded-md">
-          <div class="w-20 py-6 flex justify-center bg-gray-100 rounded-md mb-4">
-            <i data-feather="tool"></i>
+    <section class="feature" id="viddie" aria-labelledby="viddie-title">
+      <div class="feature-lead">
+        <p class="eyebrow feature-label">Featured project</p>
+        <h2 id="viddie-title">Viddie<span>.</span></h2>
+        <p class="feature-tagline">An AI video studio</p>
+        <p class="feature-description">I built Viddie end to end. Creators can review a storyboard, generate images, clips, and narration, then edit and publish the finished video from one workspace.</p>
+        <div class="actions">
+          <a class="button button-feature-primary" href="https://viddiecreator.com/">Visit Viddie <span aria-hidden="true">↗</span></a>
+          <a class="button button-feature-outline" href="https://github.com/kostas2370/ViddieCreator">GitHub showcase <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="studio-preview">
+        <div class="studio-toolbar">
+          <div class="studio-views" role="group" aria-label="Viddie product views" hidden>
+            <button type="button" aria-pressed="true" data-image="video-edit" data-caption="Edit scenes, arrange clips on the timeline, and preview the finished video." data-alt="Viddie’s video editor with a scene preview, editing controls, and a timeline">Editor</button>
+            <button type="button" aria-pressed="false" data-image="creation-review" data-caption="Review the project setup, visual style, narration, and estimated generation cost." data-alt="Viddie’s storyboard setup with look and sound controls, a project summary, and a cost estimate">Storyboard</button>
+            <button type="button" aria-pressed="false" data-image="audio-editor-dark" data-caption="Trim a narration take, adjust its volume, and add fades at the scene level." data-alt="Viddie’s scene audio editor showing a waveform and controls for trimming, volume, and fades">Audio</button>
           </div>
+          <a class="studio-full" href="https://github.com/kostas2370/ViddieCreator/blob/showcase/docs/screenshots/video-edit.png" aria-label="Open full-size Viddie editor screenshot">Full image <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="studio-image">
+          <img src="assets/viddie/video-edit.jpg" alt="Viddie’s video editor with a scene preview, editing controls, and a timeline" fetchpriority="high">
+        </div>
+        <figcaption aria-live="polite">Edit scenes, arrange clips on the timeline, and preview the finished video.</figcaption>
+      </figure>
 
-          <h4 class="font-medium text-gray-700 text-lg mb-4">Skills</h4>
+      <div class="project-details">
+        <article>
+          <h3>Scene-level editing</h3>
+          <p>Review the script and visual prompts before generating media. Then swap assets, reorder scenes, edit captions, and mix narration with music.</p>
+        </article>
+        <article>
+          <h3>Shorts and recurring series</h3>
+          <p>Search transcripts for highlights, then trim, reframe, and caption vertical clips. Save cast, visual style, and episode notes for recurring series.</p>
+        </article>
+        <article>
+          <h3>Media pipeline</h3>
+          <p>React connects to a Django REST API. Celery and Redis support background work, FFmpeg renders exports, and Docker supports self-hosting. Publishing integrations cover YouTube, TikTok, and Instagram.</p>
+        </article>
+      </div>
+      <ul class="tags feature-tags" aria-label="Viddie technologies">
+        <li>Django REST Framework</li><li>React</li><li>Celery</li><li>Redis</li><li>FFmpeg</li><li>Docker</li>
+      </ul>
+    </section>
 
-          <ul class="space-y-3">
-            <li class="font-normal text-gray-500 text-md">• Django (Python)</li>
-            <li class="font-normal text-gray-500 text-md">• Django REST Framework</li>
-            <li class="font-normal text-gray-500 text-md">• React (JS)</li>
-            <li class="font-normal text-gray-500 text-md">• Tailwind CSS</li>
-            <li class="font-normal text-gray-500 text-md">• Docker</li>
-            <li class="font-normal text-gray-500 text-md">• Git</li>
-            <li class="font-normal text-gray-500 text-md">• PostgreSQL / Redis</li>
-            <li class="font-normal text-gray-500 text-md">• Celery</li>
-            <li class="font-normal text-gray-500 text-md">• Azure</li>
-            <li class="font-normal text-gray-500 text-md">• Kotlin</li>
-            <li class="font-normal text-gray-500 text-md">• .NET</li>
+    <section class="resume-section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div>
+        <article class="job">
+          <header class="job-header">
+            <div><h3>Full-Stack Developer</h3><p>GuestReady / RentalReady</p></div>
+            <p class="meta">Oct 2025 – Oct 2026<br>Remote</p>
+          </header>
+          <ul>
+            <li>Built finance workflows for a multi-tenant vacation-rental platform with Django 5 and React, covering Stripe Connect and KYC, VAT and invoicing, owner and agent payouts, and city taxes.</li>
+            <li>Delivered an affiliate and referral program with HubSpot integration, branded emails, forms, commissions, permissions, and audit trails.</li>
+            <li>Enhanced Stripe account management, payout adjustments, the public REST API, and Superset dashboards. Used Sentry to trace invoice failures and investigate Stripe API limits affecting KYC.</li>
+            <li>Moved shared logic into testable services, fixed flaky tests, restored skipped suites, and built a pre-merge code review tool.</li>
           </ul>
-        </div>
-
-        <div class="bg-gray-50 px-8 py-10 rounded-md">
-          <div class="w-20 py-6 flex justify-center bg-gray-100 rounded-md mb-4">
-            <i data-feather="book-open"></i>
-          </div>
-
-          <h4 class="font-medium text-gray-700 text-lg mb-4">Growth Mindset & Learning</h4>
-
-          <p class="font-normal text-gray-500 text-md">
-            I stay curious and keep shipping. I follow best practices, learn modern tools, and collaborate to deliver robust, efficient applications.
-          </p>
-        </div>
+        </article>
+        <article class="job">
+          <header class="job-header">
+            <div><h3>Backend Developer</h3><p>Deloitte</p></div>
+            <p class="meta">Sep 2023 – Sep 2025<br>Thessaloniki, Greece</p>
+          </header>
+          <ul>
+            <li>Developed Django REST Framework APIs, optimized database queries, and improved backend performance.</li>
+            <li>Automated tests with pytest and Django and implemented CI/CD pipelines in Azure DevOps. Deployed with Azure App Service, Azure Functions, and Azure SQL Database.</li>
+            <li>Built LLM-powered chatbots and workflow automation using OpenAI, Azure OpenAI, and Hugging Face APIs and collaborated on microservices.</li>
+          </ul>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PORTFOLIO -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <div class="flex flex-col lg:flex-row justify-between">
-        <div class="mb-10 lg:mb-0">
-          <h1 class="font-medium text-gray-700 text-3xl md:text-4xl mb-5">Portfolio</h1>
-          <p class="font-normal text-gray-500 text-xs md:text-base">I have brought here my biggest and favorite works <br /> as a professional.</p>
+    <section class="resume-section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <dl class="skills">
+        <div><dt>Backend</dt><dd>Python, Django, Django REST Framework, REST APIs, Celery, Redis, pytest, .NET</dd></div>
+        <div><dt>Frontend &amp; infrastructure</dt><dd>React, Tailwind CSS, Docker, FFmpeg, Git, Azure, Azure DevOps, Sentry, Superset</dd></div>
+        <div><dt>Integrations &amp; AI</dt><dd>Stripe API, HubSpot, OpenAI, Azure OpenAI, Hugging Face, LLMs</dd></div>
+      </dl>
+    </section>
+
+    <section class="resume-section" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <div>
+        <div class="job-header">
+          <div><h3>Computer Science</h3><p>Democritus University of Thrace</p></div>
+          <p class="meta">2020 – Jun 2025<br>Kavala, Greece</p>
         </div>
-
-        <div class="space-y-24">
-          <div class="flex space-x-6">
-            <h1 class="font-normal text-gray-700 text-3xl md:text-4xl">01</h1>
-            <span class="w-28 h-0.5 bg-gray-300 mt-5"></span>
-            <div>
-              <h1 class="font-normal text-gray-700 text-3xl md:text-4xl mb-5">
-                <a href="https://github.com/kostas2370/video_creator" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">AI Video Creator</a>
-              </h1>
-              <p class="font-normal text-gray-500 text-sm md:text-base">An AI-based video creation tool using Django, React, and multiple AI models to generate videos based on input data.</p>
-            </div>
-          </div>
-
-          <div class="flex space-x-6">
-            <h1 class="font-normal text-gray-700 text-3xl md:text-4xl">02</h1>
-            <span class="w-28 h-0.5 bg-gray-300 mt-5"></span>
-            <div>
-              <h1 class="font-normal text-gray-700 text-3xl md:text-4xl mb-5">
-                <a href="https://github.com/kostas2370/BookIy" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">BookIy - Bookly</a>
-              </h1>
-              <p class="font-normal text-gray-500 text-sm md:text-base">A book management platform built using Django and Kotlin with Jetpack Compose to manage your book collection.</p>
-            </div>
-          </div>
-
-          <div class="flex space-x-6">
-            <h1 class="font-normal text-gray-700 text-3xl md:text-4xl">03</h1>
-            <span class="w-28 h-0.5 bg-gray-300 mt-5"></span>
-            <div>
-              <h1 class="font-normal text-gray-700 text-3xl md:text-4xl mb-5">
-                <a href="https://github.com/kostas2370/social-media-app-api" target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:underline">Social Media API</a>
-              </h1>
-              <p class="font-normal text-gray-500 text-sm md:text-base">A social media API built with Django, Celery, Docker, and more, offering features like user management, post creation, and messaging.</p>
-            </div>
-          </div>
-        </div>
+        <p class="languages">Greek · Native <span aria-hidden="true">/</span> English · B2</p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- EDUCATION -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <h1 class="font-medium text-gray-700 text-3xl md:text-4xl mb-5">Education</h1>
-      <p class="font-normal text-gray-500 text-xs md:text-base mb-20">Below is a summary of the places I studied</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- DUTH Education -->
-        <div class="bg-gray-50 px-8 py-10 rounded-md">
-          <h4 class="font-medium text-gray-700 text-lg mb-4">2020 – 2025</h4>
-          <p class="font-normal text-gray-500 text-md mb-4">
-            Graduated B.Sc. in Computer Science at the Democritus University of Thrace (DUTH).
-          </p>
-          <div class="relative">
-            <span class="w-32 h-1 bg-blue-200 absolute bottom-1 left-0 z-0"></span>
-          </div>
-        </div>
-
-        <!-- 1st EPAL Kavala -->
-        <div class="bg-gray-50 px-8 py-10 rounded-md">
-          <h4 class="font-medium text-gray-700 text-lg mb-4">2017 – 2020</h4>
-          <p class="font-normal text-gray-500 text-md mb-4">
-            Completed high school at the 1st EPAL Kavala, focusing on programming, computer systems, and technology.
-          </p>
-          <div class="relative">
-            <span class="w-32 h-1 bg-blue-200 absolute bottom-1 left-0 z-0"></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <div class="text-center">
-        <h1 class="font-normal text-gray-300 text-3xl md:text-6xl lg:text-7xl mb-20 md:mb-32 lg:mb-48">
-          Please do not measure your skills in <br /> percentages!
-        </h1>
-        <p class="font-medium text-gray-700 text-xs md:text-base">
-          In my recent experience, I use @Django REST Framework for backend projects and @React for
-          front‑end development. I’m an avid programmer focused on building robust and efficient applications.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <h1 class="font-medium text-gray-700 text-3xl md:text-4xl mb-5">Experience</h1>
-      <p class="font-normal text-gray-500 text-xs md:text-base mb-20">Below is a summary of my professional experience</p>
-
-      <div class="flex flex-col lg:flex-row justify-between">
-        <!-- Company -->
-        <div class="space-y-8 md:space-y-16 mb-16 md:mb-0">
-          <h6 class="font-medium text-gray-400 text-base uppercase">Company</h6>
-          <p class="font-semibold text-gray-600 text-base">GuestReady <span class="font-normal text-gray-300">/ Remote</span></p>
-          <p class="font-semibold text-gray-600 text-base">Deloitte <span class="font-normal text-gray-300">/ Hybrid</span></p>
-          <p class="font-semibold text-gray-600 text-base">CQS <span class="font-normal text-gray-300">/ Remote</span></p>
-        </div>
-        <!-- Position -->
-        <div class="space-y-8 md:space-y-16 mb-16 md:mb-0">
-          <h6 class="font-medium text-gray-400 text-base uppercase">Position</h6>
-          <p class="font-normal text-gray-400 text-base">Full‑Stack Developer</p>
-          <p class="font-normal text-gray-400 text-base">Backend Developer</p>
-          <p class="font-normal text-gray-400 text-base">Tech Support</p>
-        </div>
-        <!-- Year -->
-        <div class="space-y-8 md:space-y-16">
-          <h6 class="font-medium text-gray-400 text-base uppercase">Year</h6>
-          <p class="font-normal text-gray-400 text-base">September 2025 – Present</p>
-          <p class="font-normal text-gray-400 text-base">September 2023 – September 2025</p>
-          <p class="font-normal text-gray-400 text-base">May 2023 – September 2023</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BRANDS -->
-  <section class="py-10 md:py-16">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <h1 class="font-medium text-gray-700 text-3xl md:text-4xl mb-5">Brands</h1>
-      <p class="font-normal text-gray-500 text-xs md:text-base mb-10 md:mb-20">Below is a summary of the places I worked and studied</p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="flex justify-center">
-          <img src="assets/image/brand-1.png" alt="Brand 1" class="w-full h-32 object-contain" />
-        </div>
-        <div class="flex justify-center">
-          <img src="assets/image/brand-2.png" alt="Brand 2" class="w-full h-32 object-contain" />
-        </div>
-        <div class="flex justify-center">
-          <img src="assets/image/brand-3.png" alt="Brand 3" class="w-full h-32 object-contain" />
-        </div>
-        <div class="flex justify-center">
-          <img src="assets/image/guestreadylogo.webp" alt="Brand 4" class="w-full h-32 object-contain" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="py-10 md:py-16 mb-20 md:mb-40 lg::mb-52">
-    <div class="container max-w-screen-xl mx-auto px-4">
-      <div class="text-center">
-        <div class="flex items-center justify-center space-x-8">
-          <a href="mailto:kostas2372@gmail.com" class="w-16 h-16 flex items-center justify-center rounded-full hover:bg-gray-200 transition ease-in-out duration-500">
-            <i data-feather="mail" class="text-gray-500 hover:text-gray-700 transition ease-in-out duration-500"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/konstantinos-damianos-5bb058115/" target="_blank" rel="noopener noreferrer" class="w-16 h-16 flex items-center justify-center rounded-full hover:bg-gray-200 transition ease-in-out duration-500">
-            <i data-feather="linkedin" class="text-gray-500 hover:text-gray-700 transition ease-in-out duration-500"></i>
-          </a>
-          <a href="https://github.com/kostas2370" target="_blank" rel="noopener noreferrer" class="w-16 h-16 flex items-center justify-center rounded-full hover:bg-gray-200 transition ease-in-out duration-500">
-            <i data-feather="github" class="text-gray-500 hover:text-gray-700 transition ease-in-out duration-500"></i>
-          </a>
-          <a href="https://www.instagram.com/kostasd.s/" target="_blank" rel="noopener noreferrer" class="w-16 h-16 flex items-center justify-center rounded-full hover:bg-gray-200 transition ease-in-out duration-500">
-            <i data-feather="instagram" class="text-gray-500 hover:text-gray-700 transition ease-in-out duration-500"></i>
-          </a>
-        </div>
-      </div>
+  <footer class="frame site-footer" id="contact">
+    <div><h2>Get in touch</h2><a href="mailto:kostas2372@gmail.com">kostas2372@gmail.com</a></div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/konstantinos-damianos-5bb058115/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/kostas2370">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
-
-  <script>
-    feather.replace();
-  </script>
 </body>
-
 </html>
-

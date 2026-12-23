@@ -126,7 +126,7 @@ screenshotLink.addEventListener('click', stopWalkthrough);
 
 const pointerMotion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
 studio.addEventListener('pointermove', (event) => {
-  if (!pointerMotion.matches) return;
+  if (!pointerMotion.matches || document.body.classList.contains('effects-off')) return;
   const bounds = studio.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width;
   const y = (event.clientY - bounds.top) / bounds.height;
@@ -283,3 +283,100 @@ terminalInput.addEventListener('keydown', (event) => {
     terminalInput.value = terminalHistory[historyIndex] ?? '';
   }
 });
+
+const constellation = document.querySelector('.constellation');
+const effectsToggle = document.querySelector('.effects-toggle');
+const drawing = constellation.getContext('2d');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let effectsEnabled = !reducedMotion.matches;
+let animationFrame;
+let lastFrame = 0;
+let skyWidth = 0;
+let skyHeight = 0;
+let stars = [];
+const pointer = { x: -1000, y: -1000 };
+
+function resizeConstellation() {
+  skyWidth = window.innerWidth;
+  skyHeight = window.innerHeight;
+  const density = Math.min(window.devicePixelRatio || 1, 2);
+  constellation.width = skyWidth * density;
+  constellation.height = skyHeight * density;
+  drawing.setTransform(density, 0, 0, density, 0, 0);
+  stars = Array.from({ length: skyWidth < 600 ? 26 : 58 }, () => ({
+    x: Math.random() * skyWidth,
+    y: Math.random() * skyHeight,
+    vx: (Math.random() - 0.5) * 0.25,
+    vy: (Math.random() - 0.5) * 0.25,
+    radius: Math.random() * 1.4 + 0.6
+  }));
+}
+
+function drawConstellation(now) {
+  const elapsed = Math.min((now - lastFrame) / 16.67, 2);
+  lastFrame = now;
+  drawing.clearRect(0, 0, skyWidth, skyHeight);
+  for (let index = 0; index < stars.length; index++) {
+    const star = stars[index];
+    star.x = (star.x + star.vx * elapsed + skyWidth) % skyWidth;
+    star.y = (star.y + star.vy * elapsed + skyHeight) % skyHeight;
+    drawing.fillStyle = '#d7bbff';
+    drawing.beginPath();
+    drawing.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+    drawing.fill();
+    for (let otherIndex = index + 1; otherIndex < stars.length; otherIndex++) {
+      const other = stars[otherIndex];
+      const distance = Math.hypot(star.x - other.x, star.y - other.y);
+      if (distance > 155) continue;
+      drawing.strokeStyle = `rgba(178, 134, 238, ${(1 - distance / 155) * 0.32})`;
+      drawing.beginPath();
+      drawing.moveTo(star.x, star.y);
+      drawing.lineTo(other.x, other.y);
+      drawing.stroke();
+    }
+    const pointerDistance = Math.hypot(star.x - pointer.x, star.y - pointer.y);
+    if (pointerDistance < 220) {
+      drawing.strokeStyle = `rgba(207, 183, 255, ${(1 - pointerDistance / 220) * 0.7})`;
+      drawing.beginPath();
+      drawing.moveTo(star.x, star.y);
+      drawing.lineTo(pointer.x, pointer.y);
+      drawing.stroke();
+    }
+  }
+  animationFrame = requestAnimationFrame(drawConstellation);
+}
+
+function syncEffects() {
+  cancelAnimationFrame(animationFrame);
+  const active = effectsEnabled && !reducedMotion.matches;
+  document.body.classList.toggle('effects-off', !active);
+  constellation.hidden = !active;
+  effectsToggle.textContent = active ? 'Effects on' : 'Effects off';
+  effectsToggle.setAttribute('aria-pressed', String(active));
+  effectsToggle.disabled = reducedMotion.matches;
+  if (active && !document.hidden) {
+    lastFrame = performance.now();
+    animationFrame = requestAnimationFrame(drawConstellation);
+  }
+}
+
+if (drawing) {
+  effectsToggle.hidden = false;
+  resizeConstellation();
+  syncEffects();
+  window.addEventListener('resize', resizeConstellation);
+  window.addEventListener('pointermove', (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointer.x = -1000;
+    pointer.y = -1000;
+  });
+  effectsToggle.addEventListener('click', () => {
+    effectsEnabled = !effectsEnabled;
+    syncEffects();
+  });
+  reducedMotion.addEventListener('change', syncEffects);
+  document.addEventListener('visibilitychange', syncEffects);
+}

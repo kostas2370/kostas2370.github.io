@@ -139,3 +139,70 @@ studio.addEventListener('pointerleave', () => {
   studio.style.setProperty('--tilt-x', '0deg');
   studio.style.setProperty('--tilt-y', '0deg');
 });
+
+const layerDetails = {
+  workspace: ['The creator workspace', 'Scene-level controls bring together narration, visual assets, captions, and timing. Creators can reorder scenes, replace individual assets, and mix audio while keeping the storyboard editable.'],
+  api: ['The application layer', 'Django REST Framework connects the React workspace to projects, reusable media assets, and provider integrations. The same product brings storyboard generation, scene editing, and publishing connections into one workflow.'],
+  tasks: ['Background media work', 'Celery and Redis support background work in the media pipeline. Viddie integrates multiple image, video, and voice providers, with Docker supporting self-hosting of the full stack.'],
+  export: ['From scenes to a finished video', 'FFmpeg handles video exports with captions, transitions, narration, and music. Creators can finish in landscape, portrait, or square format and publish through configured YouTube, TikTok, and Instagram connections.']
+};
+const engineering = document.querySelector('.architecture');
+engineering.addEventListener('click', (event) => {
+  const layer = event.target.closest('[data-layer]');
+  if (!layer) return;
+  for (const button of engineering.querySelectorAll('[data-layer]')) {
+    button.setAttribute('aria-pressed', String(button === layer));
+  }
+  const [title, description] = layerDetails[layer.dataset.layer];
+  engineering.querySelector('.architecture-detail h3').textContent = title;
+  engineering.querySelector('.architecture-detail p').textContent = description;
+});
+
+const quickDialog = document.querySelector('.quick-dialog');
+const quickOpen = document.querySelector('.quick-open');
+const quickSearch = quickDialog.querySelector('input');
+const quickLinks = [...quickDialog.querySelectorAll('nav a')];
+
+function openQuickNavigation() {
+  quickSearch.value = '';
+  quickLinks.forEach((link) => { link.hidden = false; });
+  quickDialog.querySelector('.quick-empty').hidden = true;
+  quickDialog.showModal();
+  quickSearch.focus();
+}
+
+quickOpen.hidden = false;
+quickOpen.addEventListener('click', openQuickNavigation);
+quickDialog.querySelector('.quick-close').addEventListener('click', () => quickDialog.close());
+quickDialog.querySelector('nav').addEventListener('click', (event) => {
+  if (event.target.closest('a')) quickDialog.close();
+});
+quickSearch.addEventListener('input', () => {
+  const query = quickSearch.value.trim().toLowerCase();
+  quickLinks.forEach((link) => { link.hidden = !link.textContent.toLowerCase().includes(query); });
+  quickDialog.querySelector('.quick-empty').hidden = quickLinks.some((link) => !link.hidden);
+});
+quickSearch.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') quickLinks.find((link) => !link.hidden)?.click();
+});
+document.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (quickDialog.open) quickDialog.close();
+    else if (!gallery.open) openQuickNavigation();
+  }
+});
+
+const copyEmail = document.querySelector('.copy-email');
+if (navigator.clipboard?.writeText) {
+  copyEmail.hidden = false;
+  copyEmail.setAttribute('aria-live', 'polite');
+  copyEmail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('kostas2372@gmail.com');
+      copyEmail.textContent = 'Email copied ✓';
+    } catch {
+      copyEmail.textContent = 'Select the email to copy';
+    }
+  });
+}

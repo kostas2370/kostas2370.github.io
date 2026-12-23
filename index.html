@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="site.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="site.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -19,6 +19,7 @@
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="quick-open" type="button" hidden>Quick navigation <kbd>⌘ K</kbd></button>
     <a class="header-github" href="https://github.com/kostas2370">GitHub <span aria-hidden="true">↗</span></a>
   </header>
 
@@ -96,12 +97,16 @@
       </ul>
       <figure class="architecture">
         <figcaption>Inside the media workflow</figcaption>
-        <ol>
-          <li><span>Creator workspace</span><strong>React</strong><small>Scene editing and media controls</small></li>
-          <li><span>Application layer</span><strong>Django REST API</strong><small>Projects, assets, and integrations</small></li>
-          <li><span>Background processing</span><strong>Celery + Redis</strong><small>Media generation and task execution</small></li>
-          <li><span>Video export</span><strong>FFmpeg</strong><small>Captions, transitions, and audio mixing</small></li>
-        </ol>
+        <div class="architecture-controls" role="group" aria-label="Explore Viddie engineering">
+          <button type="button" data-layer="workspace" aria-pressed="true"><span>Creator workspace</span><strong>React</strong><small>Scene editing and media controls</small></button>
+          <button type="button" data-layer="api" aria-pressed="false"><span>Application layer</span><strong>Django REST API</strong><small>Projects, assets, and integrations</small></button>
+          <button type="button" data-layer="tasks" aria-pressed="false"><span>Background processing</span><strong>Celery + Redis</strong><small>Media generation and task execution</small></button>
+          <button type="button" data-layer="export" aria-pressed="false"><span>Video export</span><strong>FFmpeg</strong><small>Captions, transitions, and audio mixing</small></button>
+        </div>
+        <div class="architecture-detail" aria-live="polite">
+          <h3>The creator workspace</h3>
+          <p>Scene-level controls bring together narration, visual assets, captions, and timing. Creators can reorder scenes, replace individual assets, and mix audio while keeping the storyboard editable.</p>
+        </div>
       </figure>
     </section>
 
@@ -155,6 +160,20 @@
     </section>
   </main>
 
+  <dialog class="quick-dialog" aria-label="Quick navigation">
+    <div class="quick-heading"><label for="quick-search">Find a section or link</label><button type="button" class="quick-close" aria-label="Close quick navigation">Esc</button></div>
+    <input id="quick-search" type="search" placeholder="Search Viddie, experience, GitHub…" autocomplete="off">
+    <nav aria-label="Quick links">
+      <a href="#viddie">Explore Viddie <span>Project</span></a>
+      <a href="#experience">Professional experience <span>Résumé</span></a>
+      <a href="#skills-title">Technical skills <span>Résumé</span></a>
+      <a href="#contact">Get in touch <span>Contact</span></a>
+      <a href="https://viddiecreator.com/">Visit Viddie <span>Website ↗</span></a>
+      <a href="https://github.com/kostas2370/ViddieCreator">Viddie showcase <span>GitHub ↗</span></a>
+    </nav>
+    <p class="quick-empty" hidden>No matching links. Try “Viddie” or “contact”.</p>
+  </dialog>
+
   <dialog class="gallery-dialog" aria-label="Viddie product gallery">
     <div class="gallery-header">
       <p>Inside Viddie</p>
@@ -171,6 +190,7 @@
   <footer class="frame site-footer" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:kostas2372@gmail.com">kostas2372@gmail.com</a></div>
     <div class="footer-links">
+      <button class="copy-email" type="button" hidden>Copy email</button>
       <a href="https://www.linkedin.com/in/konstantinos-damianos-5bb058115/">LinkedIn <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/kostas2370">GitHub <span aria-hidden="true">↗</span></a>
     </div>

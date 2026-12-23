@@ -517,6 +517,36 @@ body:has(.gallery-dialog[open]) { overflow: hidden; }
     background: radial-gradient(400px circle at var(--light-x, 50%) var(--light-y, 30%), #e7c7ff13, transparent);
   }
 }
+
+.architecture-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.architecture-controls button {
+  text-align: left; padding: 18px; border: 1px solid #6c557c;
+  border-radius: 12px; background: #ffffff04; color: #f2e7fb; cursor: pointer; font: inherit;
+}
+.architecture-controls span, .architecture-controls strong, .architecture-controls small { display: block; }
+.architecture-controls span { font-size: .64rem; color: #cab7dc; }
+.architecture-controls strong { font-size: 1rem; font-weight: 550; margin-block: 8px; }
+.architecture-controls small { font-size: .75rem; color: #cab7dc; }
+.architecture-controls button[aria-pressed="true"] { border-color: #e2c5ff; background: #d3baff18; box-shadow: inset 0 2px #d3baff; }
+.architecture-detail { margin-top: 16px; padding: 22px; background: #100b19a6; border-radius: 12px; min-height: 150px; }
+.architecture-detail h3 { font-weight: 500; font-size: 1.15rem; }
+.architecture-detail p { max-width: 86ch; color: #cdbfd9; margin-top: 8px; font-size: .9rem; }
+.quick-open, .copy-email { border: 1px solid #71617f; color: #e7d8f4; background: #ffffff06; border-radius: 999px; padding: 8px 13px; font: inherit; font-size: .76rem; cursor: pointer; }
+.quick-open kbd { color: #c5b4d2; margin-left: 9px; font-family: var(--mono); }
+.quick-dialog { width: min(560px, calc(100% - 32px)); padding: 22px; border: 1px solid #7d6693; border-radius: 20px; color: #f5ebff; background: #1b1426; box-shadow: 0 30px 100px #0008; }
+.quick-dialog::backdrop { background: #0c0819d9; backdrop-filter: blur(12px); }
+.quick-heading { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 15px; font-size: .86rem; }
+.quick-close { background: transparent; color: #dfc7f7; border: 1px solid #715c86; padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+.quick-dialog input { width: 100%; padding: 14px; font: inherit; border: 1px solid #8e78a0; border-radius: 9px; background: #100c19; color: white; margin-bottom: 13px; }
+.quick-dialog nav { display: grid; gap: 5px; }
+.quick-dialog nav a { display: flex; justify-content: space-between; gap: 12px; padding: 12px; text-decoration: none; border-radius: 8px; font-size: .9rem; }
+.quick-dialog nav a:hover, .quick-dialog nav a:focus-visible { background: #d3baff18; }
+.quick-dialog nav span { color: #c7b1da; font-size: .74rem; }
+.quick-empty { color: #cfbde0; font-size: .85rem; }
+body:has(.quick-dialog[open]) { overflow: hidden; }
+@media (max-width: 900px) { .quick-open { margin-left: auto; } .header-github { display: none; } }
+@media (max-width: 760px) { .architecture-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .quick-open { font-size: .7rem; } .quick-open kbd { display: none; } }
 @media (max-width: 600px) {
   .gallery-bottom { flex-wrap: wrap; }
   .gallery-caption { order: 1; flex-basis: 100%; }
@@ -547,7 +577,7 @@ body:has(.gallery-dialog[open]) { overflow: hidden; }
   :root { background: white; color: black; font-size: 10pt; }
   body { background: none; }
   .frame { width: 100%; }
-  .site-header, .actions, .skip, .gallery-dialog, .portrait, .architecture { display: none; }
+  .site-header, .actions, .skip, .gallery-dialog, .quick-dialog, .portrait, .architecture { display: none; }
   .intro { padding: 0 0 15px; grid-template-columns: 1fr 1fr; }
   h1 { font-size: 34pt; }
   .feature { display: block; padding: 12px; border: 1px solid #777; background: none; color: black; box-shadow: none; }

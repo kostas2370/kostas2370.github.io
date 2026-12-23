@@ -81,3 +81,61 @@ studio.querySelector('.studio-image').addEventListener('click', () => screenshot
 viewControls.addEventListener('click', () => {
   studio.dataset.view = viewButtons.find((button) => button.getAttribute('aria-pressed') === 'true').dataset.image;
 });
+
+const walkthrough = studio.querySelector('.walkthrough');
+const position = walkthrough.querySelector('input');
+const playButton = walkthrough.querySelector('.walkthrough-play');
+let playback;
+
+function stopWalkthrough() {
+  clearInterval(playback);
+  playback = undefined;
+  playButton.setAttribute('aria-pressed', 'false');
+  playButton.textContent = 'Play walkthrough';
+}
+
+function syncWalkthrough() {
+  const selected = viewButtons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
+  position.value = selected;
+  position.setAttribute('aria-valuetext', viewButtons[selected].textContent);
+}
+
+walkthrough.hidden = false;
+viewControls.addEventListener('click', syncWalkthrough);
+position.addEventListener('input', () => {
+  stopWalkthrough();
+  viewButtons[Number(position.value)].click();
+});
+playButton.addEventListener('click', () => {
+  if (playback) {
+    stopWalkthrough();
+    return;
+  }
+  playButton.setAttribute('aria-pressed', 'true');
+  playButton.textContent = 'Pause walkthrough';
+  playback = setInterval(() => {
+    const next = (Number(position.value) + 1) % viewButtons.length;
+    viewButtons[next].click();
+  }, 4000);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopWalkthrough();
+});
+gallery.addEventListener('close', syncWalkthrough);
+screenshotLink.addEventListener('click', stopWalkthrough);
+
+const pointerMotion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+studio.addEventListener('pointermove', (event) => {
+  if (!pointerMotion.matches) return;
+  const bounds = studio.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width;
+  const y = (event.clientY - bounds.top) / bounds.height;
+  studio.style.setProperty('--tilt-x', `${(0.5 - y) * 3}deg`);
+  studio.style.setProperty('--tilt-y', `${(x - 0.5) * 3}deg`);
+  studio.style.setProperty('--light-x', `${x * 100}%`);
+  studio.style.setProperty('--light-y', `${y * 100}%`);
+});
+studio.addEventListener('pointerleave', () => {
+  studio.style.setProperty('--tilt-x', '0deg');
+  studio.style.setProperty('--tilt-y', '0deg');
+});

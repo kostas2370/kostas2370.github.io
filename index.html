@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="site.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="site.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +66,14 @@
         <button class="studio-image" type="button" aria-label="Enlarge Viddie product screenshot">
           <img src="assets/viddie/video-edit.jpg" alt="Viddie’s video editor with a scene preview, editing controls, and a timeline" fetchpriority="high">
         </button>
+        <div class="walkthrough" hidden>
+          <div class="walkthrough-heading">
+            <label for="studio-position">Explore the studio</label>
+            <button type="button" class="walkthrough-play" aria-pressed="false">Play walkthrough</button>
+          </div>
+          <input id="studio-position" type="range" min="0" max="2" step="1" value="0" aria-valuetext="Video editor">
+          <div class="walkthrough-stops" aria-hidden="true"><span>Editor</span><span>Storyboard</span><span>Audio</span></div>
+        </div>
         <figcaption aria-live="polite">Edit scenes, arrange clips on the timeline, and preview the finished video.</figcaption>
       </figure>
 

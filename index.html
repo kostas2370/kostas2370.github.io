@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#f8f7f4">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -132,6 +132,19 @@
       </div>
     </section>
   </main>
+
+  <dialog class="gallery-dialog" aria-label="Viddie product gallery">
+    <div class="gallery-header">
+      <p>Inside Viddie</p>
+      <button class="gallery-close" type="button" aria-label="Close gallery">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <img class="gallery-image" alt="">
+    <div class="gallery-bottom">
+      <button class="gallery-previous" type="button" aria-label="Previous screenshot">← Previous</button>
+      <p class="gallery-caption" aria-live="polite"></p>
+      <button class="gallery-next" type="button" aria-label="Next screenshot">Next →</button>
+    </div>
+  </dialog>
 
   <footer class="frame site-footer" id="contact">
     <div><h2>Get in touch</h2><a href="mailto:kostas2372@gmail.com">kostas2372@gmail.com</a></div>

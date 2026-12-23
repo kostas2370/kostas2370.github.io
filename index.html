@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="site.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
         <p class="role">Backend / Full-Stack Developer</p>
       </div>
       <div class="intro-aside">
+        <img class="portrait" src="assets/profile/kostas.png" alt="Kostas Damianos" width="80" height="80">
         <p>I have 3+ years of experience building Django and React applications for payments, finance, and AI-powered media.</p>
         <div class="actions">
           <a class="button button-dark" href="#viddie">Explore Viddie <span aria-hidden="true">↓</span></a>
@@ -85,6 +86,15 @@
       <ul class="tags feature-tags" aria-label="Viddie technologies">
         <li>Django REST Framework</li><li>React</li><li>Celery</li><li>Redis</li><li>FFmpeg</li><li>Docker</li>
       </ul>
+      <figure class="architecture">
+        <figcaption>Inside the media workflow</figcaption>
+        <ol>
+          <li><span>Creator workspace</span><strong>React</strong><small>Scene editing and media controls</small></li>
+          <li><span>Application layer</span><strong>Django REST API</strong><small>Projects, assets, and integrations</small></li>
+          <li><span>Background processing</span><strong>Celery + Redis</strong><small>Media generation and task execution</small></li>
+          <li><span>Video export</span><strong>FFmpeg</strong><small>Captions, transitions, and audio mixing</small></li>
+        </ol>
+      </figure>
     </section>
 
     <section class="resume-section" id="experience" aria-labelledby="experience-title">

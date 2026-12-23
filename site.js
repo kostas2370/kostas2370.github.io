@@ -228,6 +228,7 @@ function runPortfolioCommand(value) {
   terminalHistory.push(value.trim());
   historyIndex = terminalHistory.length;
   terminalInput.value = '';
+  if (command === 'matrix' || command === 'network') setVisualScene(command);
   if (command === 'clear') {
     terminalOutput.replaceChildren();
     terminalInput.focus();
@@ -294,6 +295,9 @@ let lastFrame = 0;
 let skyWidth = 0;
 let skyHeight = 0;
 let stars = [];
+let visualScene = 'network';
+let rainColumns = [];
+let waves = [];
 const pointer = { x: -1000, y: -1000 };
 
 function resizeConstellation() {
@@ -303,6 +307,7 @@ function resizeConstellation() {
   constellation.width = skyWidth * density;
   constellation.height = skyHeight * density;
   drawing.setTransform(density, 0, 0, density, 0, 0);
+  rainColumns = Array.from({ length: Math.ceil(skyWidth / 25) }, () => ({ y: Math.random() * skyHeight, speed: 0.6 + Math.random() * 0.8, offset: Math.floor(Math.random() * 64) }));
   stars = Array.from({ length: skyWidth < 600 ? 26 : 58 }, () => ({
     x: Math.random() * skyWidth,
     y: Math.random() * skyHeight,
@@ -316,6 +321,12 @@ function drawConstellation(now) {
   const elapsed = Math.min((now - lastFrame) / 16.67, 2);
   lastFrame = now;
   drawing.clearRect(0, 0, skyWidth, skyHeight);
+  if (visualScene === 'matrix') {
+    drawCodeRain(elapsed);
+    animationFrame = requestAnimationFrame(drawConstellation);
+    return;
+  }
+  drawWaves(elapsed);
   for (let index = 0; index < stars.length; index++) {
     const star = stars[index];
     star.x = (star.x + star.vx * elapsed + skyWidth) % skyWidth;
@@ -379,4 +390,54 @@ if (drawing) {
   });
   reducedMotion.addEventListener('change', syncEffects);
   document.addEventListener('visibilitychange', syncEffects);
+}
+
+const sceneControl = document.querySelector('.scene-control');
+const sceneSelect = sceneControl.querySelector('select');
+const codeCharacters = '01{}[]<>/PYTHON.DJANGO.REACT.CELERY.REDIS.FFMPEG';
+
+function drawCodeRain(elapsed) {
+  drawing.font = '13px ui-monospace, monospace';
+  rainColumns.forEach((column, index) => {
+    column.y += column.speed * elapsed;
+    if (column.y > skyHeight + 260) column.y = -20;
+    for (let trail = 0; trail < 14; trail++) {
+      const row = Math.floor(column.y / 20) - trail;
+      const glyph = codeCharacters[((row + column.offset) % codeCharacters.length + codeCharacters.length) % codeCharacters.length];
+      drawing.fillStyle = trail === 0 ? '#d1ffdc' : `rgba(115, 223, 150, ${(1 - trail / 14) * 0.5})`;
+      drawing.fillText(glyph, index * 25, column.y - trail * 20);
+    }
+  });
+}
+
+function drawWaves(elapsed) {
+  waves = waves.filter((wave) => wave.radius < 250);
+  for (const wave of waves) {
+    wave.radius += elapsed * 2.4;
+    drawing.strokeStyle = `rgba(215, 187, 255, ${(1 - wave.radius / 250) * 0.5})`;
+    drawing.beginPath();
+    drawing.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+    drawing.stroke();
+  }
+}
+
+function setVisualScene(scene) {
+  visualScene = scene;
+  sceneSelect.value = scene;
+  document.body.dataset.scene = scene;
+  effectsEnabled = true;
+  if (drawing) syncEffects();
+}
+
+commands.matrix = 'Code rain selected. Use network to return to the constellation.';
+commands.network = 'Constellation selected. Click the background to send a wave through the network.';
+commands.help += '\n  matrix      Switch to code rain\n  network     Switch to the constellation';
+if (drawing) {
+  sceneControl.hidden = false;
+  sceneSelect.addEventListener('change', () => setVisualScene(sceneSelect.value));
+  window.addEventListener('pointerdown', (event) => {
+    if (!effectsEnabled || reducedMotion.matches || event.target.closest('a, button, input, select, dialog')) return;
+    waves.push({ x: event.clientX, y: event.clientY, radius: 0 });
+    waves = waves.slice(-8);
+  }, { passive: true });
 }

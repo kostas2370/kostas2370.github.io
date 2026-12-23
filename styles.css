@@ -613,6 +613,39 @@ body[data-scene="matrix"] .constellation { opacity: .52; }
   .feature h2 { font-size: clamp(2.4rem, 5.3vw, 4.7rem); letter-spacing: -.055em; line-height: 1.02; }
   .feature-tagline { font: .78rem/1.6 var(--mono); color: #d1bbdf; margin-top: 20px; }
 }
+
+.case-study, .product-gallery { margin-top: 85px; padding-top: 38px; border-top: 1px solid var(--line); }
+.case-heading { max-width: 800px; margin-bottom: 30px; }
+.case-heading .eyebrow { color: var(--accent); margin-bottom: 15px; }
+.case-heading h2 { font-size: clamp(2rem, 4.5vw, 3.8rem); line-height: 1.08; letter-spacing: -.05em; font-weight: 550; }
+.case-heading > p:last-child { color: var(--muted); max-width: 70ch; margin-top: 18px; font-size: 1rem; line-height: 1.8; }
+.engineering-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.engineering-notes details { padding: 22px; background: #ffffff04; border: 1px solid var(--line); border-radius: 14px; }
+.engineering-notes summary { cursor: pointer; font-size: 1.02rem; color: #e6d9f2; font-weight: 500; }
+.engineering-notes details p { margin-top: 15px; color: var(--muted); font-size: .92rem; line-height: 1.8; }
+.screen-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.screen-filters button { padding: 9px 15px; color: #dfcfee; border: 1px solid #6f5b82; border-radius: 999px; background: #ffffff04; font: inherit; font-size: .8rem; cursor: pointer; }
+.screen-filters button[aria-pressed="true"] { background: #d3baff; color: #251730; border-color: #d3baff; }
+.screen-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.product-screen { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #14101c; }
+.product-shot { position: relative; display: block; background: #111827; cursor: zoom-in; }
+.product-shot img { display: block; width: 100%; height: clamp(230px, 30vw, 400px); object-fit: contain; }
+.shot-expand { position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border: 1px solid #b49aca; border-radius: 999px; background: #150e22dc; color: #f0e2fc; font: .67rem var(--mono); }
+.screen-copy { padding: 22px; }
+.screen-copy h3 { font-weight: 500; font-size: 1.2rem; letter-spacing: -.02em; }
+.screen-copy p { margin-top: 8px; font-size: .9rem; line-height: 1.8; color: var(--muted); }
+@media (max-width: 760px) {
+  .screen-grid, .engineering-notes { grid-template-columns: 1fr; }
+  .case-study, .product-gallery { margin-top: 50px; }
+  .product-shot img { height: 330px; }
+}
+@media print {
+  .product-gallery { display: none; }
+  .case-study { margin-top: 14px; padding-top: 9px; }
+  .case-heading h2 { font-size: 18pt; }
+  .engineering-notes summary { color: black; }
+  .engineering-notes details { break-inside: avoid; }
+}
 @media (max-width: 600px) {
   .gallery-bottom { flex-wrap: wrap; }
   .gallery-caption { order: 1; flex-basis: 100%; }

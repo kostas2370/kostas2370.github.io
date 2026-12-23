@@ -31,18 +31,47 @@ const gallery = document.querySelector('.gallery-dialog');
 const galleryImage = gallery.querySelector('.gallery-image');
 const galleryCaption = gallery.querySelector('.gallery-caption');
 
+const productShots = [...document.querySelectorAll('.product-shot')];
+const galleryItems = [
+  ...viewButtons.map((button) => ({
+    src: new URL(`${button.dataset.image}.jpg`, screenshot.src).href,
+    alt: button.dataset.alt,
+    caption: button.dataset.caption
+  })),
+  ...productShots.map((link) => ({
+    src: link.href,
+    alt: link.querySelector('img').alt,
+    caption: link.dataset.caption
+  }))
+];
+let galleryIndex = 0;
+
+function showGalleryItem(index) {
+  galleryIndex = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[galleryIndex];
+  galleryImage.src = item.src;
+  galleryImage.alt = item.alt;
+  galleryCaption.textContent = item.caption;
+}
+
 function updateGallery() {
-  galleryImage.src = screenshot.src;
-  galleryImage.alt = screenshot.alt;
-  galleryCaption.textContent = caption.textContent;
+  const selected = galleryItems.findIndex((item) => item.src === screenshot.src);
+  showGalleryItem(Math.max(0, selected));
 }
 
 function moveGallery(direction) {
-  const selected = viewButtons.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
-  const next = (selected + direction + viewButtons.length) % viewButtons.length;
-  viewButtons[next].click();
-  updateGallery();
+  showGalleryItem(galleryIndex + direction);
 }
+
+productShots.forEach((link, index) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    stopWalkthrough();
+    showGalleryItem(viewButtons.length + index);
+    gallery.showModal();
+  });
+});
 
 screenshotLink.addEventListener('click', (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -441,3 +470,17 @@ if (drawing) {
     waves = waves.slice(-8);
   }, { passive: true });
 }
+
+
+const screenFilters = document.querySelector('.screen-filters');
+screenFilters.hidden = false;
+screenFilters.addEventListener('click', (event) => {
+  const filter = event.target.closest('[data-filter]');
+  if (!filter) return;
+  screenFilters.querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === filter));
+  });
+  document.querySelectorAll('.product-screen').forEach((screen) => {
+    screen.hidden = filter.dataset.filter !== 'All' && screen.dataset.category !== filter.dataset.filter;
+  });
+});

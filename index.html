@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=10">
-  <script src="site.js?v=10" defer></script>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script src="site.js?v=11" defer></script>
 </head>
 <body id="top">
   <canvas class="constellation" aria-hidden="true"></canvas>
@@ -110,6 +110,78 @@
           <p>Scene-level controls bring together narration, visual assets, captions, and timing. Creators can reorder scenes, replace individual assets, and mix audio while keeping the storyboard editable.</p>
         </div>
       </figure>
+    </section>
+
+    <section class="case-study" aria-labelledby="case-study-title">
+      <header class="case-heading">
+        <p class="eyebrow">Building Viddie</p>
+        <h2 id="case-study-title">The engineering behind the studio.</h2>
+        <p>I built Viddie across the React workspace, Django API, background workers, and video renderer. The work goes beyond generating media into keeping projects editable, recoverable, and ready to export.</p>
+      </header>
+      <div class="engineering-notes">
+        <details open><summary>Keep editing responsive during long jobs</summary><p>Generation and rendering run in background workers. Separate queues keep full-video generation and exports from blocking shorter draft and scene-edit jobs. The API records project state so the workspace can show progress and recover the current project.</p></details>
+        <details><summary>Recover work without repeating paid generation</summary><p>Creation forms restore unfinished steps, settings, character profiles, and completed proposals in the same browser and account. Returning to a queued storyboard opens the saved project. Pending character-image requests resume checking their existing progress.</p></details>
+        <details><summary>Keep previews and exports on the same timeline</summary><p>The renderer calculates timing from saved scenes, narration trims, and visual media. Cumulative frame timing avoids adding rounding error scene by scene. Shared timing data lets preview playback and FFmpeg exports apply the same visual speed adjustments.</p></details>
+        <details><summary>Carry visual and story context across episodes</summary><p>Reviewed character and setting descriptions guide visual generation while individual shots remain editable. Series can retain cast references, production defaults, and reviewed memories from earlier episodes to provide context for the next storyboard.</p></details>
+      </div>
+    </section>
+
+    <section class="product-gallery" aria-labelledby="screens-title">
+      <header class="case-heading">
+        <p class="eyebrow">Inside the product</p>
+        <h2 id="screens-title">More of Viddie, up close.</h2>
+        <p>Explore creation, editing, series, clips, and mobile audio. Every image below is a capture of the running product.</p>
+      </header>
+      <div class="screen-filters" role="group" aria-label="Filter Viddie screenshots" hidden>
+        <button type="button" aria-pressed="true" data-filter="All">All views</button>
+        <button type="button" aria-pressed="false" data-filter="Create">Creation</button>
+        <button type="button" aria-pressed="false" data-filter="Edit">Editing &amp; audio</button>
+        <button type="button" aria-pressed="false" data-filter="Series &amp; Shorts">Series &amp; Shorts</button>
+      </div>
+      <div class="screen-grid">
+        <article class="product-screen" data-category="Create">
+          <a class="product-shot" href="assets/viddie/creation-look-sound.jpg" data-caption="Plan the look and sound — Choose narration, visual style, and landscape, portrait, or square format before drafting. Provider choices and production settings stay editable.">
+            <img src="assets/viddie/creation-look-sound.jpg" alt="AI video setup showing narration, visual choices, and video format" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Plan the look and sound</h3><p>Choose narration, visual style, and landscape, portrait, or square format before drafting. Provider choices and production settings stay editable.</p></div>
+        </article>
+        <article class="product-screen" data-category="Edit">
+          <a class="product-shot" href="assets/viddie/preview-timeline.jpg" data-caption="Review the cut — Preview saved edits and jump between scenes on the thumbnail timeline before rendering the finished production.">
+            <img src="assets/viddie/preview-timeline.jpg" alt="Video preview with playback controls and a scene thumbnail timeline" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Review the cut</h3><p>Preview saved edits and jump between scenes on the thumbnail timeline before rendering the finished production.</p></div>
+        </article>
+        <article class="product-screen" data-category="Edit">
+          <a class="product-shot" href="assets/viddie/scene-captions.jpg" data-caption="Edit words and timing — Correct caption words and their timing beside the scene preview. Caption styling and subtitles form part of the editing and export workflow.">
+            <img src="assets/viddie/scene-captions.jpg" alt="Scene caption editor with a video preview and editable word timings" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Edit words and timing</h3><p>Correct caption words and their timing beside the scene preview. Caption styling and subtitles form part of the editing and export workflow.</p></div>
+        </article>
+        <article class="product-screen" data-category="Series & Shorts">
+          <a class="product-shot" href="assets/viddie/series-workspace.jpg" data-caption="Build a recurring series — Keep the premise, cast, visual style, and production defaults together. Reviewed episode memories provide context when drafting the next story.">
+            <img src="assets/viddie/series-workspace.jpg" alt="Series workspace showing an episode idea, recurring cast, and episode memory" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Build a recurring series</h3><p>Keep the premise, cast, visual style, and production defaults together. Reviewed episode memories provide context when drafting the next story.</p></div>
+        </article>
+        <article class="product-screen" data-category="Series & Shorts">
+          <a class="product-shot" href="assets/viddie/clip-editor.jpg" data-caption="Turn long videos into Shorts — Find highlights from transcripts, then trim, reframe, style captions, and remove sections before saving a vertical clip for export.">
+            <img src="assets/viddie/clip-editor.jpg" alt="Clip editor with a portrait preview, caption styling, and cut controls" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Turn long videos into Shorts</h3><p>Find highlights from transcripts, then trim, reframe, style captions, and remove sections before saving a vertical clip for export.</p></div>
+        </article>
+        <article class="product-screen" data-category="Edit">
+          <a class="product-shot" href="assets/viddie/audio-editor-mobile.jpg" data-caption="Record and edit on mobile — Review a scene’s visual and upload or record narration from a narrow screen, keeping audio work available beyond the desktop editor.">
+            <img src="assets/viddie/audio-editor-mobile.jpg" alt="Mobile scene audio dialog with visual preview and upload and record controls" loading="lazy" decoding="async">
+            <span class="shot-expand">Enlarge ↗</span>
+          </a>
+          <div class="screen-copy"><h3>Record and edit on mobile</h3><p>Review a scene’s visual and upload or record narration from a narrow screen, keeping audio work available beyond the desktop editor.</p></div>
+        </article>
+      </div>
     </section>
 
     <section class="resume-section" id="experience" aria-labelledby="experience-title">

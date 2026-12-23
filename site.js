@@ -206,3 +206,80 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+
+const terminal = document.querySelector('.terminal-dialog');
+const terminalOpen = document.querySelector('.terminal-open');
+const terminalInput = terminal.querySelector('input');
+const terminalOutput = terminal.querySelector('.terminal-output');
+const terminalHistory = [];
+let historyIndex = 0;
+const commands = {
+  help: 'Commands\n  whoami      About Kostas\n  stack       Technologies I use\n  viddie      My AI video studio\n  experience  Professional experience\n  contact     Email and GitHub\n  clear       Clear this terminal',
+  whoami: 'Kostas Damianos\nBackend / Full-Stack Developer\nThessaloniki, Greece\n3+ years building Django and React applications for payments, finance, and AI-powered media.',
+  stack: 'BACKEND\nPython · Django · Django REST Framework · Celery · Redis · pytest · .NET\n\nFRONTEND & INFRASTRUCTURE\nReact · Tailwind CSS · Docker · FFmpeg · Git · Azure · Azure DevOps · Sentry · Superset\n\nINTEGRATIONS & AI\nStripe · HubSpot · OpenAI · Azure OpenAI · Hugging Face',
+  viddie: 'Viddie — AI video studio\n\nI built the workflow from editable storyboards and multi-provider media generation to scene-level editing, captions, audio mixing, FFmpeg exports, and publishing integrations.\n\nStack: Django REST Framework / React / Celery / Redis / FFmpeg / Docker',
+  experience: 'GuestReady / RentalReady\nFull-Stack Developer · Oct 2025 – Oct 2026\nFinance workflows, Stripe Connect/KYC, payouts, referrals, and production reliability.\n\nDeloitte\nBackend Developer · Sep 2023 – Sep 2025\nDjango APIs, database optimization, Azure deployments, CI/CD, and LLM-powered tools.',
+  contact: 'Email: kostas2372@gmail.com\nGitHub: github.com/kostas2370'
+};
+
+function runPortfolioCommand(value) {
+  const command = value.trim().toLowerCase();
+  if (!command) return;
+  terminalHistory.push(value.trim());
+  historyIndex = terminalHistory.length;
+  terminalInput.value = '';
+  if (command === 'clear') {
+    terminalOutput.replaceChildren();
+    terminalInput.focus();
+    return;
+  }
+  const entry = document.createElement('div');
+  entry.className = 'terminal-entry';
+  const prompt = document.createElement('p');
+  prompt.className = 'terminal-echo';
+  prompt.textContent = `❯ ${value.trim()}`;
+  const result = document.createElement('pre');
+  result.textContent = commands[command] ?? `Unknown command: ${value.trim()}. Type help to see the available commands.`;
+  entry.append(prompt, result);
+  if (command === 'viddie' || command === 'contact') {
+    const link = document.createElement('a');
+    link.href = command === 'viddie' ? 'https://viddiecreator.com/' : 'mailto:kostas2372@gmail.com';
+    link.textContent = command === 'viddie' ? 'Visit Viddie ↗' : 'Send an email ↗';
+    entry.append(link);
+  }
+  terminalOutput.append(entry);
+  if (terminalOutput.children.length > 30) terminalOutput.firstElementChild.remove();
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  terminalInput.focus();
+}
+
+terminalOpen.hidden = false;
+terminalOpen.addEventListener('click', () => {
+  terminal.showModal();
+  terminalInput.focus();
+});
+terminal.querySelector('.terminal-close').addEventListener('click', () => terminal.close());
+terminal.querySelector('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  runPortfolioCommand(terminalInput.value);
+});
+terminal.querySelector('.terminal-suggestions').hidden = false;
+terminal.querySelector('.terminal-suggestions').addEventListener('click', (event) => {
+  const command = event.target.closest('button');
+  if (command) runPortfolioCommand(command.textContent);
+});
+terminalInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Tab' && !event.shiftKey && terminalInput.value) {
+    const matches = [...Object.keys(commands), 'clear'].filter((command) => command.startsWith(terminalInput.value.toLowerCase()));
+    if (matches.length === 1) {
+      event.preventDefault();
+      terminalInput.value = matches[0];
+    }
+  }
+  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    const direction = event.key === 'ArrowUp' ? -1 : 1;
+    historyIndex = Math.max(0, Math.min(terminalHistory.length, historyIndex + direction));
+    terminalInput.value = terminalHistory[historyIndex] ?? '';
+  }
+});

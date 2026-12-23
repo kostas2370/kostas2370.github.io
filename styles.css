@@ -547,6 +547,36 @@ body:has(.quick-dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) { .quick-open { margin-left: auto; } .header-github { display: none; } }
 @media (max-width: 760px) { .architecture-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 500px) { .quick-open { font-size: .7rem; } .quick-open kbd { display: none; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.terminal-dialog {
+  width: min(780px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  padding: 0; border: 1px solid #736086; border-radius: 16px;
+  color: #e0d9eb; background: #0c0e14; box-shadow: 0 30px 120px #000b;
+  font: .85rem/1.7 var(--mono);
+}
+.terminal-dialog::backdrop { background: #07040dd9; backdrop-filter: blur(15px); }
+.terminal-heading { padding: 14px 18px; border-bottom: 1px solid #3a3047; background: #211a2d; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .73rem; }
+.terminal-path { color: #b7efbd; margin-left: 8px; }
+.terminal-close, .terminal-form button { background: transparent; color: #ded0eb; border: 1px solid #766086; border-radius: 6px; cursor: pointer; padding: 5px 9px; font: inherit; font-size: .7rem; }
+.terminal-output { padding: 22px; height: min(52dvh, 470px); overflow-y: auto; overflow-wrap: anywhere; }
+.terminal-hint { color: #a89ab6; font-size: .7rem; margin-top: 9px; }
+.terminal-entry { margin-top: 20px; }
+.terminal-echo { color: #b7efbd; }
+.terminal-entry pre { margin: 8px 0; white-space: pre-wrap; font: inherit; overflow-wrap: anywhere; }
+.terminal-entry a { color: #d3baff; }
+.terminal-form { display: flex; gap: 12px; align-items: center; border-top: 1px solid #3a3047; padding: 15px 20px; }
+.terminal-form label { color: #b7efbd; }
+.terminal-form input { min-width: 0; flex: 1; background: transparent; color: #f3edfa; border: 0; padding: 5px; font: inherit; }
+.terminal-suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 18px; }
+.terminal-suggestions button { color: #c9b5de; background: #21182d; border: 1px solid #5b456d; border-radius: 5px; padding: 6px 9px; font: .7rem var(--mono); cursor: pointer; }
+body:has(.terminal-dialog[open]) { overflow: hidden; }
+@media screen {
+  .architecture figcaption, .architecture-detail h3, .skills dt { font-family: var(--mono); }
+  .architecture figcaption::before { content: "~/viddie / "; color: #b7efbd; }
+  .architecture-detail h3 { font-size: 1rem; }
+  .terminal-open { border-color: #8ab08e; color: #b7efbd; }
+}
 @media (max-width: 600px) {
   .gallery-bottom { flex-wrap: wrap; }
   .gallery-caption { order: 1; flex-basis: 100%; }
@@ -577,7 +607,7 @@ body:has(.quick-dialog[open]) { overflow: hidden; }
   :root { background: white; color: black; font-size: 10pt; }
   body { background: none; }
   .frame { width: 100%; }
-  .site-header, .actions, .skip, .gallery-dialog, .quick-dialog, .portrait, .architecture { display: none; }
+  .site-header, .actions, .skip, .gallery-dialog, .quick-dialog, .terminal-dialog, .portrait, .architecture { display: none; }
   .intro { padding: 0 0 15px; grid-template-columns: 1fr 1fr; }
   h1 { font-size: 34pt; }
   .feature { display: block; padding: 12px; border: 1px solid #777; background: none; color: black; box-shadow: none; }

@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=7">
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="site.js?v=8" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
         <p>I have 3+ years of experience building Django and React applications for payments, finance, and AI-powered media.</p>
         <div class="actions">
           <a class="button button-dark" href="#viddie">Explore Viddie <span aria-hidden="true">↓</span></a>
+          <button class="button button-outline terminal-open" type="button" hidden>Open terminal <span aria-hidden="true">&gt;_</span></button>
           <button class="button button-outline" id="print" type="button" hidden>Print résumé</button>
         </div>
       </div>
@@ -159,6 +160,22 @@
       </div>
     </section>
   </main>
+
+  <dialog class="terminal-dialog" aria-label="Interactive portfolio terminal">
+    <div class="terminal-heading"><span>kostas@portfolio <span class="terminal-path">~/work</span></span><button class="terminal-close" type="button" aria-label="Close terminal">Close ×</button></div>
+    <div class="terminal-output" role="log" aria-live="polite" aria-label="Command output">
+      <p>Portfolio terminal. Type help to explore my work.</p>
+      <p class="terminal-hint">↑ ↓ command history · Tab autocomplete · Esc close</p>
+    </div>
+    <form class="terminal-form">
+      <label for="terminal-command"><span aria-hidden="true">❯</span><span class="sr-only">Portfolio command</span></label>
+      <input id="terminal-command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" enterkeyhint="send">
+      <button type="submit">Run ↵</button>
+    </form>
+    <div class="terminal-suggestions" role="group" aria-label="Try a command" hidden>
+      <button type="button">whoami</button><button type="button">stack</button><button type="button">viddie</button><button type="button">experience</button>
+    </div>
+  </dialog>
 
   <dialog class="quick-dialog" aria-label="Quick navigation">
     <div class="quick-heading"><label for="quick-search">Find a section or link</label><button type="button" class="quick-close" aria-label="Close quick navigation">Esc</button></div>

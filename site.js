@@ -473,14 +473,69 @@ if (drawing) {
 
 
 const screenFilters = document.querySelector('.screen-filters');
+const screenCards = [...document.querySelectorAll('.product-screen')];
+const browserControls = document.querySelector('.screen-browser-controls');
+const thumbnails = browserControls.querySelector('.screen-thumbnails');
+let availableScreens = screenCards;
+let currentScreen = 0;
+const thumbnailButtons = screenCards.map((card, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = ['Look & sound', 'Preview', 'Captions', 'Series', 'Shorts', 'Mobile audio'][index];
+  button.addEventListener('click', () => selectProductScreen(card));
+  thumbnails.append(button);
+  return button;
+});
+
+function selectProductScreen(card) {
+  currentScreen = availableScreens.indexOf(card);
+  screenCards.forEach((screen, index) => {
+    screen.hidden = screen !== card;
+    thumbnailButtons[index].hidden = !availableScreens.includes(screen);
+    thumbnailButtons[index].setAttribute('aria-pressed', String(screen === card));
+  });
+  const title = card.querySelector('h3').textContent;
+  browserControls.querySelector('.screen-position').textContent = `${currentScreen + 1} / ${availableScreens.length} · ${title}`;
+}
+
 screenFilters.hidden = false;
+browserControls.hidden = false;
+document.querySelector('.screen-grid').classList.add('is-browser');
+selectProductScreen(screenCards[0]);
 screenFilters.addEventListener('click', (event) => {
   const filter = event.target.closest('[data-filter]');
   if (!filter) return;
   screenFilters.querySelectorAll('button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button === filter));
   });
-  document.querySelectorAll('.product-screen').forEach((screen) => {
-    screen.hidden = filter.dataset.filter !== 'All' && screen.dataset.category !== filter.dataset.filter;
-  });
+  availableScreens = screenCards.filter((screen) => filter.dataset.filter === 'All' || screen.dataset.category === filter.dataset.filter);
+  selectProductScreen(availableScreens[0]);
 });
+browserControls.querySelector('.screen-previous').addEventListener('click', () => {
+  selectProductScreen(availableScreens[(currentScreen - 1 + availableScreens.length) % availableScreens.length]);
+});
+browserControls.querySelector('.screen-next').addEventListener('click', () => {
+  selectProductScreen(availableScreens[(currentScreen + 1) % availableScreens.length]);
+});
+
+const workbenchTabs = document.querySelector('.workbench-tabs');
+const workViews = [...document.querySelectorAll('[data-work-view]')];
+function selectWorkView(name) {
+  workViews.forEach((view) => { view.hidden = view.dataset.workView !== name; });
+  workbenchTabs.querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.work === name));
+  });
+}
+workbenchTabs.hidden = false;
+workbenchTabs.addEventListener('click', (event) => {
+  const button = event.target.closest('[data-work]');
+  if (button) selectWorkView(button.dataset.work);
+});
+function revealLinkedWorkView() {
+  const target = document.getElementById(location.hash.slice(1));
+  const view = target?.closest('[data-work-view]');
+  selectWorkView(view?.dataset.workView || 'overview');
+  if (view) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+}
+window.addEventListener('hashchange', revealLinkedWorkView);
+revealLinkedWorkView();

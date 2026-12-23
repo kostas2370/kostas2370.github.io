@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script src="site.js?v=11" defer></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script src="site.js?v=12" defer></script>
 </head>
 <body id="top">
   <canvas class="constellation" aria-hidden="true"></canvas>
@@ -18,6 +18,7 @@
     <nav aria-label="Main navigation">
       <a href="#viddie">Viddie</a>
       <a href="#experience">Experience</a>
+      <a href="#skills-title">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="quick-open" type="button" hidden>Quick navigation <kbd>⌘ K</kbd></button>
@@ -42,7 +43,16 @@
       </div>
     </section>
 
-    <section class="feature" id="viddie" aria-labelledby="viddie-title">
+    <section class="viddie-case" id="viddie" aria-labelledby="work-title">
+      <header class="workbench-heading">
+        <h2 id="work-title"><span aria-hidden="true">&gt;_</span> Viddie workspace</h2>
+        <div class="workbench-tabs" role="group" aria-label="Viddie views" hidden>
+          <button type="button" data-work="overview" aria-controls="overview" aria-pressed="true">Overview</button>
+          <button type="button" data-work="screens" aria-controls="screens" aria-pressed="false">Screenshots</button>
+          <button type="button" data-work="engineering" aria-controls="engineering" aria-pressed="false">Engineering</button>
+        </div>
+      </header>
+    <section class="feature" id="overview" data-work-view="overview" aria-labelledby="viddie-title">
       <div class="feature-lead">
         <div class="feature-heading">
           <p class="eyebrow feature-label">Viddie · Product &amp; engineering</p>
@@ -97,36 +107,10 @@
       <ul class="tags feature-tags" aria-label="Viddie technologies">
         <li>Django REST Framework</li><li>React</li><li>Celery</li><li>Redis</li><li>FFmpeg</li><li>Docker</li>
       </ul>
-      <figure class="architecture">
-        <figcaption>Inside the media workflow</figcaption>
-        <div class="architecture-controls" role="group" aria-label="Explore Viddie engineering">
-          <button type="button" data-layer="workspace" aria-pressed="true"><span>Creator workspace</span><strong>React</strong><small>Scene editing and media controls</small></button>
-          <button type="button" data-layer="api" aria-pressed="false"><span>Application layer</span><strong>Django REST API</strong><small>Projects, assets, and integrations</small></button>
-          <button type="button" data-layer="tasks" aria-pressed="false"><span>Background processing</span><strong>Celery + Redis</strong><small>Media generation and task execution</small></button>
-          <button type="button" data-layer="export" aria-pressed="false"><span>Video export</span><strong>FFmpeg</strong><small>Captions, transitions, and audio mixing</small></button>
-        </div>
-        <div class="architecture-detail" aria-live="polite">
-          <h3>The creator workspace</h3>
-          <p>Scene-level controls bring together narration, visual assets, captions, and timing. Creators can reorder scenes, replace individual assets, and mix audio while keeping the storyboard editable.</p>
-        </div>
-      </figure>
+
     </section>
 
-    <section class="case-study" aria-labelledby="case-study-title">
-      <header class="case-heading">
-        <p class="eyebrow">Building Viddie</p>
-        <h2 id="case-study-title">The engineering behind the studio.</h2>
-        <p>I built Viddie across the React workspace, Django API, background workers, and video renderer. The work goes beyond generating media into keeping projects editable, recoverable, and ready to export.</p>
-      </header>
-      <div class="engineering-notes">
-        <details open><summary>Keep editing responsive during long jobs</summary><p>Generation and rendering run in background workers. Separate queues keep full-video generation and exports from blocking shorter draft and scene-edit jobs. The API records project state so the workspace can show progress and recover the current project.</p></details>
-        <details><summary>Recover work without repeating paid generation</summary><p>Creation forms restore unfinished steps, settings, character profiles, and completed proposals in the same browser and account. Returning to a queued storyboard opens the saved project. Pending character-image requests resume checking their existing progress.</p></details>
-        <details><summary>Keep previews and exports on the same timeline</summary><p>The renderer calculates timing from saved scenes, narration trims, and visual media. Cumulative frame timing avoids adding rounding error scene by scene. Shared timing data lets preview playback and FFmpeg exports apply the same visual speed adjustments.</p></details>
-        <details><summary>Carry visual and story context across episodes</summary><p>Reviewed character and setting descriptions guide visual generation while individual shots remain editable. Series can retain cast references, production defaults, and reviewed memories from earlier episodes to provide context for the next storyboard.</p></details>
-      </div>
-    </section>
-
-    <section class="product-gallery" aria-labelledby="screens-title">
+    <section class="product-gallery" id="screens" data-work-view="screens" aria-labelledby="screens-title">
       <header class="case-heading">
         <p class="eyebrow">Inside the product</p>
         <h2 id="screens-title">More of Viddie, up close.</h2>
@@ -137,6 +121,14 @@
         <button type="button" aria-pressed="false" data-filter="Create">Creation</button>
         <button type="button" aria-pressed="false" data-filter="Edit">Editing &amp; audio</button>
         <button type="button" aria-pressed="false" data-filter="Series &amp; Shorts">Series &amp; Shorts</button>
+      </div>
+      <div class="screen-browser-controls" hidden>
+        <div class="screen-thumbnails" role="group" aria-label="Choose a product view"></div>
+        <div class="screen-navigation">
+          <button type="button" class="screen-previous" aria-label="Previous product view">← Previous</button>
+          <p class="screen-position" aria-live="polite"></p>
+          <button type="button" class="screen-next" aria-label="Next product view">Next →</button>
+        </div>
       </div>
       <div class="screen-grid">
         <article class="product-screen" data-category="Create">
@@ -182,6 +174,35 @@
           <div class="screen-copy"><h3>Record and edit on mobile</h3><p>Review a scene’s visual and upload or record narration from a narrow screen, keeping audio work available beyond the desktop editor.</p></div>
         </article>
       </div>
+    </section>
+
+    <section class="case-study" id="engineering" data-work-view="engineering" aria-labelledby="case-study-title">
+      <header class="case-heading">
+        <p class="eyebrow">Building Viddie</p>
+        <h2 id="case-study-title">The engineering behind the studio.</h2>
+        <p>I built Viddie across the React workspace, Django API, background workers, and video renderer. The work goes beyond generating media into keeping projects editable, recoverable, and ready to export.</p>
+      </header>
+      <figure class="architecture">
+        <figcaption>Inside the media workflow</figcaption>
+        <div class="architecture-controls" role="group" aria-label="Explore Viddie engineering">
+          <button type="button" data-layer="workspace" aria-pressed="true"><span>Creator workspace</span><strong>React</strong><small>Scene editing and media controls</small></button>
+          <button type="button" data-layer="api" aria-pressed="false"><span>Application layer</span><strong>Django REST API</strong><small>Projects, assets, and integrations</small></button>
+          <button type="button" data-layer="tasks" aria-pressed="false"><span>Background processing</span><strong>Celery + Redis</strong><small>Media generation and task execution</small></button>
+          <button type="button" data-layer="export" aria-pressed="false"><span>Video export</span><strong>FFmpeg</strong><small>Captions, transitions, and audio mixing</small></button>
+        </div>
+        <div class="architecture-detail" aria-live="polite">
+          <h3>The creator workspace</h3>
+          <p>Scene-level controls bring together narration, visual assets, captions, and timing. Creators can reorder scenes, replace individual assets, and mix audio while keeping the storyboard editable.</p>
+        </div>
+      </figure>
+      <div class="engineering-notes">
+        <details open><summary>Keep editing responsive during long jobs</summary><p>Generation and rendering run in background workers. Separate queues keep full-video generation and exports from blocking shorter draft and scene-edit jobs. The API records project state so the workspace can show progress and recover the current project.</p></details>
+        <details><summary>Recover work without repeating paid generation</summary><p>Creation forms restore unfinished steps, settings, character profiles, and completed proposals in the same browser and account. Returning to a queued storyboard opens the saved project. Pending character-image requests resume checking their existing progress.</p></details>
+        <details><summary>Keep previews and exports on the same timeline</summary><p>The renderer calculates timing from saved scenes, narration trims, and visual media. Cumulative frame timing avoids adding rounding error scene by scene. Shared timing data lets preview playback and FFmpeg exports apply the same visual speed adjustments.</p></details>
+        <details><summary>Carry visual and story context across episodes</summary><p>Reviewed character and setting descriptions guide visual generation while individual shots remain editable. Series can retain cast references, production defaults, and reviewed memories from earlier episodes to provide context for the next storyboard.</p></details>
+      </div>
+    </section>
+
     </section>
 
     <section class="resume-section" id="experience" aria-labelledby="experience-title">

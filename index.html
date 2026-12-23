@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kostas Damianos, backend-focused full-stack developer and creator of Viddie, an AI video studio.">
-  <meta name="theme-color" content="#f8f7f4">
+  <meta name="theme-color" content="#0c0b10">
   <title>Kostas Damianos · Full-Stack Developer</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23201a33'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23ddd2ff' font-size='29' font-family='monospace' font-weight='bold'%3EKD%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="site.js?v=4" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
     <section class="intro" aria-labelledby="name">
       <div>
         <p class="eyebrow location">Thessaloniki, Greece</p>
-        <h1 id="name">Kostas Damianos<span class="period">.</span></h1>
+        <h1 id="name">Kostas<br>Damianos<span class="period">.</span></h1>
         <p class="role">Backend / Full-Stack Developer</p>
       </div>
       <div class="intro-aside">
@@ -40,13 +40,17 @@
 
     <section class="feature" id="viddie" aria-labelledby="viddie-title">
       <div class="feature-lead">
-        <p class="eyebrow feature-label">Featured project</p>
-        <h2 id="viddie-title">Viddie<span>.</span></h2>
-        <p class="feature-tagline">An AI video studio</p>
+        <div class="feature-heading">
+          <p class="eyebrow feature-label">Designed &amp; built by me</p>
+          <h2 id="viddie-title">Viddie<span>.</span></h2>
+          <p class="feature-tagline">An AI video studio</p>
+        </div>
+        <div class="feature-copy">
         <p class="feature-description">I built Viddie end to end. Creators can review a storyboard, generate images, clips, and narration, then edit and publish the finished video from one workspace.</p>
         <div class="actions">
           <a class="button button-feature-primary" href="https://viddiecreator.com/">Visit Viddie <span aria-hidden="true">↗</span></a>
           <a class="button button-feature-outline" href="https://github.com/kostas2370/ViddieCreator">GitHub showcase <span aria-hidden="true">↗</span></a>
+        </div>
         </div>
       </div>
       <figure class="studio-preview">
@@ -58,9 +62,9 @@
           </div>
           <a class="studio-full" href="https://github.com/kostas2370/ViddieCreator/blob/showcase/docs/screenshots/video-edit.png" aria-label="Open full-size Viddie editor screenshot">Full image <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="studio-image">
+        <button class="studio-image" type="button" aria-label="Enlarge Viddie product screenshot">
           <img src="assets/viddie/video-edit.jpg" alt="Viddie’s video editor with a scene preview, editing controls, and a timeline" fetchpriority="high">
-        </div>
+        </button>
         <figcaption aria-live="polite">Edit scenes, arrange clips on the timeline, and preview the finished video.</figcaption>
       </figure>
 

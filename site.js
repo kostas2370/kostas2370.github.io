@@ -76,3 +76,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { threshold: 0.08 });
   document.querySelectorAll('.resume-section, .project-details article, .site-footer').forEach((section) => reveal.observe(section));
 }
+
+studio.querySelector('.studio-image').addEventListener('click', () => screenshotLink.click());
+viewControls.addEventListener('click', () => {
+  studio.dataset.view = viewButtons.find((button) => button.getAttribute('aria-pressed') === 'true').dataset.image;
+});

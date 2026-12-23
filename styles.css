@@ -609,7 +609,6 @@ body[data-scene="matrix"] .constellation { opacity: .52; }
 @media print { .scene-control { display: none; } }
 
 @media screen {
-  .hero-product { color: #d3baff; }
   .feature h2 { font-size: clamp(2.4rem, 5.3vw, 4.7rem); letter-spacing: -.055em; line-height: 1.02; }
   .feature-tagline { font: .78rem/1.6 var(--mono); color: #d1bbdf; margin-top: 20px; }
 }
